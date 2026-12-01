@@ -174,7 +174,7 @@ def run_exp_gamma() -> pd.DataFrame:
     summaries = []
     q_tables_dict = {}
 
-    for gamma in (0.5, 0.85, 0.95, 0.99):
+    for gamma in (0.1, 0.85, 0.95, 0.99):
         label = f"gamma = {gamma}"
         curves, summary, mean_q = run_multi_seed(label=label, gamma=gamma)
         curves_list.append(curves)
