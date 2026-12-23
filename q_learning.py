@@ -60,6 +60,7 @@ def train_q_learning(
     epsilon_decay: float = 0.995,
     epsilon_schedule: str = "exponential",
     seed: int = None,
+    snapshot_episodes: list[int] | None = None,
 ) -> tuple[np.ndarray, dict]:
     """
     Trenuje agenta Q-learning (off-policy, model-free) w podanym środowisku.
@@ -67,6 +68,8 @@ def train_q_learning(
     Zwraca:
         q_table: wyuczona macierz Q o wymiarach (liczba_stanów, liczba_akcji),
         history: słownik z metrykami z każdego epizodu (gotowy do wykresów).
+            Gdy podano snapshot_episodes, history zawiera dodatkowy klucz
+            "q_snapshots" z kopiami tablicy Q dla wskazanych epizodów.
     """
     rng = np.random.default_rng(seed)
 
@@ -81,6 +84,8 @@ def train_q_learning(
     outcomes_history = []
 
     epsilon = epsilon_start
+    snapshot_set = set(snapshot_episodes or [])
+    q_snapshots = {}
 
     # === Główna pętla epizodów ===
     for episode in range(n_episodes):
@@ -126,6 +131,9 @@ def train_q_learning(
         td_error_history[episode] = td_errors_sum / max(1, steps)
         outcomes_history.append(event)
 
+        if episode + 1 in snapshot_set:
+            q_snapshots[episode + 1] = q_table.copy()
+
         # Aktualizacja poziomu eksploracji przed kolejnym epizodem
         epsilon = update_epsilon(
             epsilon=epsilon,
@@ -144,6 +152,8 @@ def train_q_learning(
         "mean_abs_td_error": td_error_history,
         "outcomes": outcomes_history,
     }
+    if snapshot_episodes is not None:
+        history["q_snapshots"] = q_snapshots
     return q_table, history
 
 
