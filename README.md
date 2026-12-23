@@ -34,7 +34,6 @@ Następnie uruchom komórki `plots.ipynb` w Jupyterze lub VS Code. Notebook zapi
 - `01_mapa_srodowiska.png` - mapa planszy i oznaczenia pól.
 - `02_wplyw_wiatru_krzywe.png` - wpływ wiatru na przebieg uczenia.
 - `03_polityka_wiatr_porownanie.png` - mapa wartości Q i strzałki polityki dla p = 0.0 i p = 0.2.
-- `04_wplyw_parametrow.png` - porównanie wpływu współczynników gamma i alpha.
 - `05_ewolucja_q_learning.gif` - ewolucja tablicy Q i polityki podczas treningu.
 
 Pozostałe wykresy są również zachowane dla szczegółowego porównania eksperymentów.
